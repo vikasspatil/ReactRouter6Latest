@@ -12,6 +12,7 @@ import { AppLayout } from './componants/Layout/AppLayout';
 import { FnContextProvider } from './hooks/context/ContextProviderPage';
 import UserForm from './hooks/usestate/UserForm';
 import { GlobalProvider } from './hooks/context/GlobalProvider';
+import { FormElements } from './pages/FormElements';
 
 
 function App() {
@@ -63,7 +64,8 @@ function App() {
         {path: "useref", element: <UseRef pagetitle={"User Ref"} />},
         {path: "usecontext", element: <FnContextProvider pagetitle={"Use Context"} />},
         {path: "useState", element: <UserForm pagetitle={"Use State"} />},
-        {path: "rnd", element: <RnD pagetitle={"R & D"} />}
+        {path: "rnd", element: <RnD pagetitle={"R & D"} />},
+        {path: "formelements", element: <FormElements pagetitle={"Form Element"} />}
       ]
     }
   ]);
