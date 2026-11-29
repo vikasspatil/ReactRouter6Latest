@@ -1,16 +1,21 @@
 import { useState } from "react"
+import { Counter } from "../componants/Counter";
 
 export const RnD = ({pagetitle}) => {
     const [name, setName] = useState("Vishal");
+    const [count, setCount] = useState(0);
+    const [showcontent, setShowcontent] = useState(true);
     //Normal Function
     function clickButton(){
-        alert("clicked");
         setName("Amol");
     }
     //Fat Arrow Function
     const clickButtonFArrow=()=>{
-        alert("clicked");
         setName("Shekhar");
+    }
+    // Update Count and send data using props    
+    const counter=()=>{
+        setCount(count+1);
     }
     return(
         <div>
@@ -23,6 +28,14 @@ export const RnD = ({pagetitle}) => {
             <button onClick={clickButtonFArrow}>Click - const clickButtonFArrow</button> <span>: Calls the arrow function when the button is clicked</span>
             <hr />
             <button onClick={()=>setName("Sonu")}>Click</button> <span>: Updates the name state to "Sonu" using an inline arrow function onClick</span>
+            <hr />
+            <button onClick={counter}>Counter {count}</button>
+            <Counter count={count}></Counter>
+            <hr />
+            {showcontent && (
+                <div>Data True Or False</div>
+            )}
+            {showcontent ? <div>True</div> : <div>False</div>}
             <hr />
         </div>
     )
