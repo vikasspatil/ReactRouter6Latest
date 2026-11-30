@@ -21,7 +21,19 @@ export const Navbar =()=>{
             <NavLink to="/usecontext" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Context</NavLink>
             <NavLink to="/usestate" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Use State</NavLink>
             <NavLink to="/rnd" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>R & D</NavLink>
-            <NavLink to="/formelements" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Form Elements</NavLink>
+            <div className="nav-dropdown">
+                <NavLink to="/formelements" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Form Elements</NavLink>
+                <div className="dropdown-menu">
+                    <NavLink to="/formelements/textinput" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Text Input</NavLink>
+                    <NavLink to="/formelements/radio" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Radio</NavLink>
+                    <NavLink to="/formelements/checkbox" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Checkbox</NavLink>
+                    <NavLink to="/formelements/textarea" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Textarea</NavLink>
+                    <NavLink to="/formelements/selectdropdown" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Select Dropdown</NavLink>
+                    <NavLink to="/formelements/fileupload" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>File Upload</NavLink>
+                    <NavLink to="/formelements/fromvalidation" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Form Validation</NavLink>
+                    <NavLink to="/formelements/formsubmit" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Form Submit</NavLink>
+                </div>
+            </div>
         </nav>
     )
 }
