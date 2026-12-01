@@ -34,6 +34,12 @@ export const Navbar =()=>{
                     <NavLink to="/formelements/formsubmit" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Form Submit</NavLink>
                 </div>
             </div>
+            <div className="nav-dropdown">
+                <NavLink to="/information" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Information</NavLink>
+                <div className="dropdown-menu">
+                    <NavLink to="/information/spreadoperator" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Spread Operator</NavLink>
+                </div>
+            </div>            
         </nav>
     )
 }

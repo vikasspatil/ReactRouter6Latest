@@ -253,6 +253,18 @@ table {
 .d-gap-10 {
   gap: 10px;
 }
+.d-gap-20 {
+  gap: 20px;
+}
+.d-gap-30 {
+  gap: 30px;
+}
+.d-gap-40 {
+  gap: 40px;
+}
+.d-gap-50 {
+  gap: 50px;
+}
 /* Form Elements */
 input[type=checkbox]{
   width: 20px;

@@ -21,6 +21,8 @@ import { SelectDropdown } from './pages/Forms/SelectDropdown';
 import { FileUpload } from './pages/Forms/FileUpload';
 import { FormValidation } from './pages/Forms/FormValidation';
 import { FormSubmit } from './pages/Forms/FormSubmit';
+import { Information } from './pages/Information';
+import { SpreadOperator } from './pages/Information/SpreadOperator';
 
 
 function App() {
@@ -75,7 +77,9 @@ function App() {
         {path: "formelements/selectdropdown", element: <SelectDropdown pagetitle={"Select Dropdown"} />},
         {path: "formelements/fileupload", element: <FileUpload pagetitle={"File Upload"} />},
         {path: "formelements/fromvalidation", element: <FormValidation pagetitle={"Form Validation"} />},
-        {path: "formelements/formsubmit", element: <FormSubmit pagetitle={"Form Submit"} />}
+        {path: "formelements/formsubmit", element: <FormSubmit pagetitle={"Form Submit"} />},
+        {path:  "information", element: <Information pagetitle={"Information"} />},
+        {path: "information/spreadoperator", element: <SpreadOperator pagetitle={"Spread Operator"} />}
       ]
     }
   ]);
