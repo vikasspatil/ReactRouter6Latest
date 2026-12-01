@@ -235,3 +235,30 @@ table, td, th {
 table {
   border-collapse: collapse;
 }
+.d-flex {
+  display: flex;
+}
+.d-justify-content-start {
+  justify-content: flex-start;
+}
+.d-justify-content-center {
+  justify-content: center;
+}
+.d-justify-content-end {
+  justify-content: flex-end;
+}
+.d-align-items-center {
+  align-items: center;
+}
+.d-gap-10 {
+  gap: 10px;
+}
+/* Form Elements */
+input[type=checkbox]{
+  width: 20px;
+  height: 20px;
+}
+input[type=radio]{
+  width: 20px;
+  height: 20px;
+}
