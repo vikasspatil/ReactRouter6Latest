@@ -1,9 +1,9 @@
 
 import { useEffect, useState } from "react";
-import { FnContextCreate } from "./ContextCreatePage";
+import { ContextCreate } from "./ContextCreate";
 import { ContextPage } from "./ContextPage";
 
-export const FnContextProvider = ({pagetitle}) => {
+export const ContextProvider = ({pagetitle}) => {
     const [usersfromapi, setUsersFromApi] = useState([]);
     
     //01. Variable data can be provided by creating a variable with a value.
@@ -33,8 +33,8 @@ export const FnContextProvider = ({pagetitle}) => {
     }, []);
 
     return (
-        <FnContextCreate.Provider value={{ myName, myAge, village, userdata, userArray, usersfromapi }}>
+        <ContextCreate.Provider value={{ myName, myAge, village, userdata, userArray, usersfromapi }}>
             <ContextPage pagetitle={pagetitle} />
-        </FnContextCreate.Provider>
+        </ContextCreate.Provider>
     );
 };

@@ -88,6 +88,8 @@ export const CheckboxAll=()=>{
                             id={skill}
                             value={skill}
                             checked={selectedSkills.includes(skill)}
+                            // 01. includes() तपासते की सध्याचा Skill selectedSkills Array मध्ये आहे का?
+                            // 02. असेल तर true (Checkbox Checked), नसेल तर false (Checkbox Unchecked).
                             onChange={handleSkillChange}
                         />
                         <label htmlFor={skill}>{skill}</label>
