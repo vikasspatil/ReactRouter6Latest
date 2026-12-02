@@ -9,7 +9,7 @@ import { Page2 } from "./pages/Page2";
 import { UseRef } from './hooks/useref/UseRef';
 import { RnD } from './pages/RnD';
 import { AppLayout } from './componants/Layout/AppLayout';
-import { FnContextProvider } from './hooks/context/ContextProviderPage';
+import { ContextProvider } from './hooks/context/ContextProvider';
 import UserForm from './hooks/usestate/UserForm';
 import { GlobalProvider } from './hooks/context/GlobalProvider';
 import { FormElements } from './pages/FormElements';
@@ -66,7 +66,7 @@ function App() {
         {path: "about/page1", element: <Page1 pagetitle={"Page 1"} />},
         {path: "about/page2", element: <Page2 pagetitle={"Page 2"} />},
         {path: "useref", element: <UseRef pagetitle={"User Ref"} />},
-        {path: "usecontext", element: <FnContextProvider pagetitle={"Use Context"} />},
+        {path: "usecontext", element: <ContextProvider pagetitle={"Use Context"} />},
         {path: "useState", element: <UserForm pagetitle={"Use State"} />},
         {path: "rnd", element: <RnD pagetitle={"R & D"} />},
         {path: "formelements", element: <FormElements pagetitle={"Form Element"} />},

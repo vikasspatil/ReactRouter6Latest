@@ -1,9 +1,8 @@
-
 import { useContext } from "react";
-import { FnContextCreate } from "./ContextCreatePage";
+import { ContextCreate } from "./ContextCreate";
 
 export const ContextPage = ({pagetitle}) => {
-    const user = useContext(FnContextCreate);
+    const user = useContext(ContextCreate);
 
     if (!user) {
         return <p>Context Provider is missing.</p>;

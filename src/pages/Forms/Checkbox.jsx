@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { CheckboxAll } from "../../hooks/context/CheckboxSelectAll";
+import { CheckboxAll } from "../../componants/Forms/CheckboxSelectAll";
 
 export const Checkbox=({pagetitle})=>{
     const[skills, setSkills] = useState([]);
