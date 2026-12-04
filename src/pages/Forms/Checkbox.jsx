@@ -41,7 +41,7 @@ export const Checkbox=({pagetitle})=>{
                         <h3>Select All Example</h3>
                         <CheckboxAll />
                     </div>
-                </div>                
+                </div>
             </div>
             
         </div>

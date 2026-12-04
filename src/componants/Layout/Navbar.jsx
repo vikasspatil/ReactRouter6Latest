@@ -8,19 +8,26 @@ export const Navbar =()=>{
             <div className="nav-dropdown">
                 <NavLink to="/about" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>About</NavLink>
                 <div className="dropdown-menu">
-                    <NavLink to="/about/page1" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>
-                        Page 1
-                    </NavLink>
-
-                    <NavLink to="/about/page2" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>
-                        Page 2
-                    </NavLink>
+                    <NavLink to="/about/page1" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Page 1</NavLink>
+                    <NavLink to="/about/page2" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Page 2</NavLink>
                 </div>
             </div>
-            <NavLink to="/useref" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>useRef</NavLink>
-            <NavLink to="/usecontext" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Context</NavLink>
-            <NavLink to="/usestate" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Use State</NavLink>
-            <NavLink to="/rnd" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>R & D</NavLink>
+            <div className="nav-dropdown">
+                <NavLink to="/hooks" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Hooks</NavLink>
+                <div className="dropdown-menu">
+                    <NavLink to="/hooks/useref" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>useRef</NavLink>
+                    <NavLink to="/hooks/usecontext" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Context</NavLink>
+                    <NavLink to="/hooks/usestate" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Use State</NavLink>
+                </div>
+            </div>
+            <div className="nav-dropdown">
+                <NavLink to="/axios" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Axios</NavLink>
+                <div className="dropdown-menu">
+                    <NavLink to="/axios/getusers" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Get Users</NavLink>
+                    <NavLink to="/axios/createusers" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Create Users</NavLink>
+                    <NavLink to="/axios/updateusers" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Update Users</NavLink>
+                </div>
+            </div>
             <div className="nav-dropdown">
                 <NavLink to="/formelements" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Form Elements</NavLink>
                 <div className="dropdown-menu">
@@ -39,7 +46,8 @@ export const Navbar =()=>{
                 <div className="dropdown-menu">
                     <NavLink to="/information/spreadoperator" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Spread Operator</NavLink>
                 </div>
-            </div>            
+            </div>
+            <NavLink to="/rnd" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>R & D</NavLink>            
         </nav>
     )
 }
