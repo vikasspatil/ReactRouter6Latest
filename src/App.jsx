@@ -6,6 +6,7 @@ import ErrorPage from './pages/ErrorPage';
 import { About } from './pages/About';
 import { Page1 } from './pages/Page1';
 import { Page2 } from "./pages/Page2";
+import { Hooks } from './pages/Hooks';
 import { UseRef } from './hooks/useref/UseRef';
 import { RnD } from './pages/RnD';
 import { AppLayout } from './componants/Layout/AppLayout';
@@ -13,17 +14,20 @@ import { ContextProvider } from './hooks/context/ContextProvider';
 import UserForm from './hooks/usestate/UserForm';
 import { GlobalProvider } from './hooks/context/GlobalProvider';
 import { FormElements } from './pages/FormElements';
-import { TextInput } from './pages/Forms/TextInput';
-import { Radio } from './pages/Forms/Radio';
-import { Checkbox } from './pages/Forms/Checkbox';
-import { Textarea } from './pages/Forms/Textarea';
-import { SelectDropdown } from './pages/Forms/SelectDropdown';
-import { FileUpload } from './pages/Forms/FileUpload';
-import { FormValidation } from './pages/Forms/FormValidation';
-import { FormSubmit } from './pages/Forms/FormSubmit';
+import { TextInput } from './pages/forms/TextInput';
+import { Radio } from './pages/forms/Radio';
+import { Checkbox } from './pages/forms/Checkbox';
+import { Textarea } from './pages/forms/Textarea';
+import { SelectDropdown } from './pages/forms/SelectDropdown';
+import { FileUpload } from './pages/forms/FileUpload';
+import { FormValidation } from './pages/forms/FormValidation';
+import { FormSubmit } from './pages/forms/FormSubmit';
 import { Information } from './pages/Information';
-import { SpreadOperator } from './pages/Information/SpreadOperator';
-
+import { SpreadOperator } from './pages/information/SpreadOperator';
+import { Axios } from './pages/axiospages/Axios';
+import { GetUsers } from './pages/axiospages/GetUsers';
+import { CreateUsers } from './pages/axiospages/CreateUser';
+import { UpdateUsers } from './pages/axiospages/UpdateUser';
 
 function App() {
   /*const router = createBrowserRouter([
@@ -65,10 +69,14 @@ function App() {
         // About page madhe outlet comment karun thevaycha. Navbar madhe about dropdown madhe page1 ani page2 link add karayche.
         {path: "about/page1", element: <Page1 pagetitle={"Page 1"} />},
         {path: "about/page2", element: <Page2 pagetitle={"Page 2"} />},
-        {path: "useref", element: <UseRef pagetitle={"User Ref"} />},
-        {path: "usecontext", element: <ContextProvider pagetitle={"Use Context"} />},
-        {path: "useState", element: <UserForm pagetitle={"Use State"} />},
-        {path: "rnd", element: <RnD pagetitle={"R & D"} />},
+        {path: "hooks", element: <Hooks pagetitle={"Hooks"} />},
+        {path: "hooks/useref", element: <UseRef pagetitle={"User Ref"} />},
+        {path: "hooks/usecontext", element: <ContextProvider pagetitle={"Use Context"} />},
+        {path: "hooks/usestate", element: <UserForm pagetitle={"Use State"} />},        
+        {path: "axios", element: <Axios pagetitle={"Axios"} />},
+        {path: "axios/getusers", element: <GetUsers pagetitle={"Get Users"} />},
+        {path: "axios/createusers", element: <CreateUsers pagetitle={"Create Users"} />},
+        {path: "axios/updateusers", element: <UpdateUsers pagetitle={"Update Users"} />},
         {path: "formelements", element: <FormElements pagetitle={"Form Element"} />},
         {path: "formelements/textinput", element: <TextInput pagetitle={"Text Input"} />},
         {path: "formelements/radio", element: <Radio pagetitle={"Radio"} />},
@@ -78,8 +86,9 @@ function App() {
         {path: "formelements/fileupload", element: <FileUpload pagetitle={"File Upload"} />},
         {path: "formelements/fromvalidation", element: <FormValidation pagetitle={"Form Validation"} />},
         {path: "formelements/formsubmit", element: <FormSubmit pagetitle={"Form Submit"} />},
-        {path:  "information", element: <Information pagetitle={"Information"} />},
-        {path: "information/spreadoperator", element: <SpreadOperator pagetitle={"Spread Operator"} />}
+        {path: "information", element: <Information pagetitle={"Information"} />},
+        {path: "information/spreadoperator", element: <SpreadOperator pagetitle={"Spread Operator"} />},
+        {path: "rnd", element: <RnD pagetitle={"R & D"} />},
       ]
     }
   ]);
