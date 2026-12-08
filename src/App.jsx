@@ -28,6 +28,8 @@ import { Axios } from './pages/axiospages/Axios';
 import { GetUsers } from './pages/axiospages/GetUsers';
 import { CreateUsers } from './pages/axiospages/CreateUser';
 import { UpdateUsers } from './pages/axiospages/UpdateUser';
+import { ModuleCSS } from './pages/information/ModuleCSS';
+import { Destructure } from './pages/information/Destructure';
 
 function App() {
   /*const router = createBrowserRouter([
@@ -88,6 +90,8 @@ function App() {
         {path: "formelements/formsubmit", element: <FormSubmit pagetitle={"Form Submit"} />},
         {path: "information", element: <Information pagetitle={"Information"} />},
         {path: "information/spreadoperator", element: <SpreadOperator pagetitle={"Spread Operator"} />},
+        {path: "information/modulecss", element: <ModuleCSS pagetitle={"Module CSS"} />},
+        {path: "information/destructure", element: <Destructure pagetitle={"Destructure"} />},
         {path: "rnd", element: <RnD pagetitle={"R & D"} />},
       ]
     }

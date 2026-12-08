@@ -3,37 +3,33 @@ export const SpreadOperator=({pagetitle})=>{
         <div>
             <h1 className="page-title">{pagetitle}</h1>
             <hr />
-            <div>
-                <b>01. Spread Operator</b>
-                <p>सोप्या भाषेत: एका Array मधील सर्व Values दुसऱ्या Array मध्ये Copy करण्यासाठी Spread Operator वापरतात.</p>
-
-                <b>Example:</b>
-                <pre>
-                    {`const skills = ["HTML", "CSS", "JavaScript"];
+            <div className="container">
+                <div className="row">
+                    <div className="col-12">
+                        <p>सोप्या भाषेत: एका Array मधील सर्व Values दुसऱ्या Array मध्ये Copy करण्यासाठी Spread Operator वापरतात.</p>
+                    </div>
+                </div>
+                <div className="row">
+                    <div className="col-6">
+                        <b>01. Spread Operator</b>                        
+                        <b>Example:</b>
+                        <pre>{`const skills = ["HTML", "CSS", "JavaScript"];
 const newSkills = [...skills, "React JS"];
-console.log(newSkills);`}
-                </pre>
-
-                <b>Output:</b>
-                <pre>
-                    {`["HTML", "CSS", "JavaScript", "React JS"]`}
-                </pre>
-
-                <hr />
-
-                <b>02. Spread Operator शिवाय</b>
-                <p><b>Example:</b></p>
-                <pre>
-                    {`const skills = ["HTML", "CSS"];
+console.log(newSkills);`}</pre>
+                        <b>Output:</b>
+                        <pre>{`["HTML", "CSS", "JavaScript", "React JS"]`}</pre>
+                    </div>
+                    <div className="col-6">
+                        <b>02. Spread Operator शिवाय</b>
+                        <p><b>Example:</b></p>
+                        <pre>{`const skills = ["HTML", "CSS"];
 const newSkills = [skills, "React JS"];
-console.log(newSkills);`}
-                </pre>
-
-                <b>Output:</b>
-                <p>इथे Nested Array तयार होतो.</p>
-                <pre>
-                    {`[["HTML", "CSS"], "React JS"]`}
-                </pre>
+console.log(newSkills);`}</pre>
+                        <b>Output:</b>
+                        <p>इथे Nested Array तयार होतो.</p>
+                        <pre>{`[["HTML", "CSS"], "React JS"]`}</pre>
+                    </div>
+                </div>
 
                 <hr />
 
