@@ -1,10 +1,11 @@
-
 import { useEffect, useState } from "react";
+import axios from "axios";
 import { ContextCreate } from "./ContextCreate";
 import { ContextPage } from "./ContextPage";
 
 export const ContextProvider = ({pagetitle}) => {
     const [usersfromapi, setUsersFromApi] = useState([]);
+    const [loading, setLoading] = useState(true);
     
     //01. Variable data can be provided by creating a variable with a value.
     //02. Object data can be provided by creating an object with properties and values.
@@ -24,16 +25,33 @@ export const ContextProvider = ({pagetitle}) => {
         { myName: "Ramesh Patil", myAge: "40", village: "Satara" }
     ];
     //04
-    useEffect(()=>{
+    /*useEffect(()=>{
         fetch("https://jsonplaceholder.typicode.com/users").then((response) => response.json()).then((data) => {
             setUsersFromApi(data);
         }).catch((error)=>{
             console.log("API Error: ", error)
         })
+    }, []);*/
+    //05 recommended method
+    const getUsers = async () => {
+        try{
+            const response = await axios.get(
+                "https://jsonplaceholder.typicode.com/users"
+            )
+            setUsersFromApi(response.data);
+        } catch (error) {
+            console.log(error);
+        } finally {
+            console.log("Successfully");
+            setLoading(false);
+        }
+    }
+    useEffect(()=>{
+        getUsers();
     }, []);
 
     return (
-        <ContextCreate.Provider value={{ myName, myAge, village, userdata, userArray, usersfromapi }}>
+        <ContextCreate.Provider value={{ myName, myAge, village, userdata, userArray, loading, usersfromapi }}>
             <ContextPage pagetitle={pagetitle} />
         </ContextCreate.Provider>
     );

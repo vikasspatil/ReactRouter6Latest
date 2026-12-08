@@ -1,0 +1,38 @@
+.formcontrol {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    line-height: 1.5;
+    color: #333;
+    background-color: #fff;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Focus */
+.formcontrol:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Disabled */
+.formcontrol:disabled {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+
+/* File Input */
+input[type="file"].formcontrol {
+    padding: 6px 10px;
+}
+
+/* Textarea */
+textarea.formcontrol {
+    min-height: 80px;
+    resize: vertical;
+}

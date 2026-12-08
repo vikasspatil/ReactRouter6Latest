@@ -1,33 +1,13 @@
-import { useState } from "react"
+import { FileUploadImage } from "../../componants/FileUpload/FileUploadImage";
+import { FileUploadOnly } from "../../componants/FileUpload/FileUploadOnly";
+import styles from "../../form-control.module.css";
 
 export const FileUpload=({pagetitle})=>{
-    const[file, setFile] = useState(null);
-
-    const handleFileChange = (e) => {
-        setFile(e.target.files[0]);
-    }
-
-    const handleFileUpload = () => {
-        if(!file) {
-            alert("Please select a file");
-            return;
-        }
-        console.log(file);
-        alert("File Selected Successfully!");
-    }
-    
     return(
         <div>
-            <h1 className="page-title">{pagetitle}</h1>
+            <FileUploadOnly pagetitle={pagetitle} styles={styles} />
             <hr />
-            <input type="file" onChange={handleFileChange} />
-            <br /><br />
-            {file && (
-                <p>
-                    File Name: {file.name}
-                </p>
-            )}
-            <button onClick={handleFileUpload}>Upload File</button>
+            <FileUploadImage pagetitle={"Image Upload with Preview"} styles={styles} />
         </div>
     )
 }

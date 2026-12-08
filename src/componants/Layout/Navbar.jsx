@@ -45,6 +45,8 @@ export const Navbar =()=>{
                 <NavLink to="/information" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Information</NavLink>
                 <div className="dropdown-menu">
                     <NavLink to="/information/spreadoperator" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Spread Operator</NavLink>
+                    <NavLink to="/information/modulecss" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Module CSS</NavLink>
+                    <NavLink to="/information/destructure" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Destructure</NavLink>
                 </div>
             </div>
             <NavLink to="/rnd" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>R & D</NavLink>            

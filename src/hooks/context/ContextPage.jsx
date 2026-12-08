@@ -8,6 +8,15 @@ export const ContextPage = ({pagetitle}) => {
         return <p>Context Provider is missing.</p>;
     }
 
+    if(user.loading) {
+        console.log("loading", user.loading);
+        return(
+            <div>
+                <h3>Loading....</h3>
+            </div>
+        ) 
+    }
+
     return (
         <>
             <h1 className="page-title">{pagetitle}</h1>
