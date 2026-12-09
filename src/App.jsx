@@ -30,6 +30,7 @@ import { CreateUsers } from './pages/axiospages/CreateUser';
 import { UpdateUsers } from './pages/axiospages/UpdateUser';
 import { ModuleCSS } from './pages/information/ModuleCSS';
 import { Destructure } from './pages/information/Destructure';
+import { UserList } from './componants/UserList';
 
 function App() {
   /*const router = createBrowserRouter([
@@ -79,6 +80,7 @@ function App() {
         {path: "axios/getusers", element: <GetUsers pagetitle={"Get Users"} />},
         {path: "axios/createusers", element: <CreateUsers pagetitle={"Create Users"} />},
         {path: "axios/updateusers", element: <UpdateUsers pagetitle={"Update Users"} />},
+        {path: "reduxthunk", element: <UserList pagetitle={"Redux Thunk"} />},
         {path: "formelements", element: <FormElements pagetitle={"Form Element"} />},
         {path: "formelements/textinput", element: <TextInput pagetitle={"Text Input"} />},
         {path: "formelements/radio", element: <Radio pagetitle={"Radio"} />},
@@ -91,7 +93,7 @@ function App() {
         {path: "information", element: <Information pagetitle={"Information"} />},
         {path: "information/spreadoperator", element: <SpreadOperator pagetitle={"Spread Operator"} />},
         {path: "information/modulecss", element: <ModuleCSS pagetitle={"Module CSS"} />},
-        {path: "information/destructure", element: <Destructure pagetitle={"Destructure"} />},
+        {path: "information/destructure", element: <Destructure pagetitle={"Destructure"} />},        
         {path: "rnd", element: <RnD pagetitle={"R & D"} />},
       ]
     }

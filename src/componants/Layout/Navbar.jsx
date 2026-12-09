@@ -28,6 +28,7 @@ export const Navbar =()=>{
                     <NavLink to="/axios/updateusers" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Update Users</NavLink>
                 </div>
             </div>
+            <NavLink to="/reduxthunk" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Redux Thunk</NavLink>
             <div className="nav-dropdown">
                 <NavLink to="/formelements" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Form Elements</NavLink>
                 <div className="dropdown-menu">
@@ -48,7 +49,7 @@ export const Navbar =()=>{
                     <NavLink to="/information/modulecss" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Module CSS</NavLink>
                     <NavLink to="/information/destructure" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Destructure</NavLink>
                 </div>
-            </div>
+            </div>            
             <NavLink to="/rnd" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>R & D</NavLink>            
         </nav>
     )
