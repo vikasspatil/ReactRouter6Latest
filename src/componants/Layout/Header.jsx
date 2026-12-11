@@ -1,11 +1,44 @@
-import { Navbar } from "./Navbar";
-import { useContext } from "react";
+import { useEffect, useRef, useState, useContext } from "react";
+import { useSelector } from "react-redux";
 import { UserContext } from "../../hooks/context/UserContext";
 import { ThemeContext } from "../../hooks/context/ThemeContext";
 
 export const Header = () => {
-    const {user, setUser} = useContext(UserContext);
+    const {user} = useContext(UserContext);
     const {theme, setTheme} = useContext(ThemeContext);
+    const [profileOpen, setProfileOpen] = useState(false);
+    const profileRef = useRef(null);
+    const cartCount = useSelector((state) =>
+        state.cart.items.reduce((total, item) => total + item.quantity, 0)
+    );
+
+    useEffect(() => {
+        const closeProfile = (event) => {
+            if (profileRef.current && !profileRef.current.contains(event.target)) {
+                setProfileOpen(false);
+            }
+        };
+        const closeOnEscape = (event) => {
+            if (event.key === "Escape") {
+                setProfileOpen(false);
+            }
+        };
+
+        document.addEventListener("mousedown", closeProfile);
+        document.addEventListener("keydown", closeOnEscape);
+        return () => {
+            document.removeEventListener("mousedown", closeProfile);
+            document.removeEventListener("keydown", closeOnEscape);
+        };
+    }, []);
+
+    const initials = user.name
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((namePart) => namePart[0])
+        .join("");
+
     return (
         <header className="site-header">
             <div className="sidebar-brand">
@@ -15,16 +48,52 @@ export const Header = () => {
                     <span className="brand-caption">Learning workspace</span>                    
                 </span>
             </div>
-            <Navbar />
-            <span>
-                <button onClick={() => setUser({
-                    ...user,
-                    name: "Santosh Jadhav"
-                })}>User</button>
-                <button onClick={() => setTheme(
-                    theme === "light" ? "dark" : "light"
-                )}>SetTheme</button>
-            </span>
+            <div className="header-actions">
+                <button
+                    className="header-icon-button cart-button"
+                    type="button"
+                    aria-label={`Shopping cart with ${cartCount} items`}
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6.2" />
+                        <circle cx="9.5" cy="19" r="1.25" />
+                        <circle cx="17.5" cy="19" r="1.25" />
+                    </svg>
+                    {cartCount > 0 && (
+                        <span className="cart-badge" aria-hidden="true">
+                            {cartCount > 99 ? "99+" : cartCount}
+                        </span>
+                    )}
+                </button>
+                <div className="profile-menu" ref={profileRef}>
+                    <button
+                        className="header-icon-button profile-button"
+                        type="button"
+                        aria-haspopup="menu"
+                        aria-expanded={profileOpen}
+                        aria-label="Open user profile menu"
+                        onClick={() => setProfileOpen((open) => !open)}
+                    >
+                        <span className="profile-initials" aria-hidden="true">{initials}</span>
+                    </button>
+                    {profileOpen && (
+                        <div className="profile-dropdown" role="menu">
+                            <div className="profile-summary">
+                                <strong>{user.name}</strong>
+                                <span>{user.email}</span>
+                            </div>
+                            <button
+                                type="button"
+                                role="menuitem"
+                                className="profile-menu-item"
+                                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                            >
+                                Switch to {theme === "light" ? "dark" : "light"} theme
+                            </button>
+                        </div>
+                    )}
+                </div>
+            </div>
         </header>
     )
 }
