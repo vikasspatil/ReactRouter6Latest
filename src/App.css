@@ -248,7 +248,7 @@
   min-height: calc(100vh - 48px);
   flex: 1;
   margin: 24px;
-  padding: clamp(32px, 5vw, 64px);
+  padding: clamp(32px, 5vw, 20px);
   border: 1px solid #e3eae4;
   border-radius: 10px;
   background: linear-gradient(145deg, #fff 0%, #fbfdfb 100%);

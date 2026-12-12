@@ -12,7 +12,7 @@ export const ManageUsersAllTypesStates = ({pagetitle}) => {
         name,
         isLoading,
         error
-    } = useSelector((state) => state.usersAllTypesStatesReducers)
+    } = useSelector((state) => state.abcd)
     return(
         <div>
             <h1 className="page-title">{pagetitle}</h1>
@@ -25,9 +25,9 @@ export const ManageUsersAllTypesStates = ({pagetitle}) => {
             <hr />
             <button type="button" onClick={() => dispatch(addUser({id: Date.now(), name: "New User"}))}>Add User</button>
             <h3>User List</h3>
-            {users.map((user)=>{
-                <p key={user}>{user.name}</p>
-            })}
+            {users.map((user) => (
+                <p key={user.id}>{user.name}</p>
+            ))}
             <hr />
             <button type="button" onClick={() => dispatch(setLoading(!isLoading))}>Toggle Loading</button>
             <p>Loading: {isLoading ? "Yes" : "No" }</p>

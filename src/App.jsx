@@ -30,8 +30,10 @@ import { CreateUsers } from './pages/axiospages/CreateUser';
 import { UpdateUsers } from './pages/axiospages/UpdateUser';
 import { ModuleCSS } from './pages/information/ModuleCSS';
 import { Destructure } from './pages/information/Destructure';
-import { UserList } from './reduxtoolkit/UserList';
+import { UserList } from './reduxtoolkit/basicExample/UserList';
 import { ManageUsersAllTypesStates } from './reduxtoolkit/manageUsers/ManageUsersAllTypesStatesUI';
+import { Products } from './reduxtoolkit/productsExample/Products';
+
 
 function App() {
   /*const router = createBrowserRouter([
@@ -82,6 +84,7 @@ function App() {
         {path: "axios/createusers", element: <CreateUsers pagetitle={"Create Users"} />},
         {path: "axios/updateusers", element: <UpdateUsers pagetitle={"Update Users"} />},
         {path: "reduxtoolkit", element: <UserList pagetitle={"Redux Toolkit"} />},
+        {path: "reduxtoolkit/products", element: <Products pagetitle={"Products"} />},
         {path: "reduxtoolkit/manageusers", element: <ManageUsersAllTypesStates pagetitle={"Manage Users All Types or States"} />},
         {path: "formelements", element: <FormElements pagetitle={"Form Element"} />},
         {path: "formelements/textinput", element: <TextInput pagetitle={"Text Input"} />},

@@ -57,6 +57,7 @@ export const Navbar =()=>{
                     </button>
                 </div>
                 {openMenu === "reduxtoolkit" && <div className="dropdown-menu">
+                    <NavLink to="/reduxtoolkit/products" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Products</NavLink>
                     <NavLink to="/reduxtoolkit/manageusers" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Manage Users</NavLink>                    
                 </div>}
             </div>

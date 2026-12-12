@@ -8,10 +8,11 @@ export const Header = () => {
     const {theme, setTheme} = useContext(ThemeContext);
     const [profileOpen, setProfileOpen] = useState(false);
     const profileRef = useRef(null);
-    const cartCount = useSelector((state) =>
-        state.cart.items.reduce((total, item) => total + item.quantity, 0)
-    );
-
+    // const cartCount = useSelector((state) =>
+    //     state.cart.items.reduce((total, item) => total + item.quantity, 0)
+    // );
+    const selector = useSelector((state) => state.cart.value);
+    console.log(selector);
     useEffect(() => {
         const closeProfile = (event) => {
             if (profileRef.current && !profileRef.current.contains(event.target)) {
@@ -52,16 +53,21 @@ export const Header = () => {
                 <button
                     className="header-icon-button cart-button"
                     type="button"
-                    aria-label={`Shopping cart with ${cartCount} items`}
+                    // aria-label={`Shopping cart with ${cartCount} items`}
                 >
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6.2" />
                         <circle cx="9.5" cy="19" r="1.25" />
                         <circle cx="17.5" cy="19" r="1.25" />
                     </svg>
-                    {cartCount > 0 && (
+                    {/* {cartCount > 0 && (
                         <span className="cart-badge" aria-hidden="true">
-                            {cartCount > 99 ? "99+" : cartCount}
+                            {cartCount > 9 ? "9+" : cartCount}
+                        </span>
+                    )} */}
+                    {selector > 0 && (
+                        <span className="cart-badge" aria-hidden="true">
+                            {selector > 9 ? "9+" : selector}
                         </span>
                     )}
                 </button>
