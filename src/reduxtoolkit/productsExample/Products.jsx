@@ -13,7 +13,15 @@ export const Products = ({pagetitle}) => {
         <>
             <h1 className="page-title">{pagetitle}</h1>
             <hr />
-
+            {selector.map((data) => (
+                <div key={data.id}>
+                    <p>{data.title}</p>
+                    <pre>
+                        {data.description}
+                    </pre>
+                    <img src={data.images} style={{"width":"50px", "height":"auto"}} />
+                </div>
+            ))}
         </>
     )
 }

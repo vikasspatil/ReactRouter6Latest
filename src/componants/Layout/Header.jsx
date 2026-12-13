@@ -11,6 +11,7 @@ export const Header = () => {
     // const cartCount = useSelector((state) =>
     //     state.cart.items.reduce((total, item) => total + item.quantity, 0)
     // );
+    // Store मधून UserList cha Data घेण्यासाठी
     const selector = useSelector((state) => state.cart.value);
     console.log(selector);
     useEffect(() => {
@@ -32,7 +33,7 @@ export const Header = () => {
             document.removeEventListener("keydown", closeOnEscape);
         };
     }, []);
-
+    // Context मधून User che Name घेण्यासाठी
     const initials = user.name
         .split(" ")
         .filter(Boolean)
