@@ -1,19 +1,67 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux"
 import { fetchProducts } from "./productSlice";
+import productstyle from "../../productGrid.module.css";
 
 export const Products = ({pagetitle}) => {
     const dispatch = useDispatch();
     useEffect(() => {
         dispatch(fetchProducts())
     }, []);
-    const selector = useSelector((state) => state.products.item);
-    console.log(selector);
+    
+    const productSelector = useSelector((state) => state.products.item);
+    const isLoadingMsg = useSelector((state) => state.products.isLoading);
+    const errorMsg = useSelector((state) => state.products.error);
+
+    // Alternative: एकाच useSelector मध्ये सर्व State घेऊ शकता.
+    const { item, isLoading, error } = useSelector((state) => state.products);
+
+    console.log(item, isLoading, error);
     return(
         <>
             <h1 className="page-title">{pagetitle}</h1>
             <hr />
-            {selector.map((data) => (
+            {isLoadingMsg && <h3>Loading Products...</h3>}
+            <div className={productstyle["product-grid"]}>
+                {!isLoadingMsg && item.map((product) => (
+
+                    <div className={productstyle["product-card"]} key={product.id}>
+                        <div className={productstyle["product-image"]}>
+                            <img src={product.images} alt={product.name} />
+                        </div>
+
+                        <div className={productstyle["product-content"]}>
+
+                            <h3>{product.name}</h3>
+
+                            <div className={productstyle["product-rating"]}>
+                                {/* <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                                <span>☆</span>
+                                <small>({product.rating})</small> */}
+                                {Array.from({ length: 5 }, (_, index) => (
+                                    <span key={index}>
+                                        {index < Math.floor(product.rating) ? "★" : "☆"}
+                                    </span>
+                                ))}
+
+                                <small>({product.rating})</small>
+                            </div>
+
+                            <h4>₹{product.price.toLocaleString("en-IN")}</h4>
+
+                            <div className={productstyle["product-buttons"]}>
+                                <button className={productstyle["details-btn"]} onClick={() => handleDetails(product)}>Details</button>
+
+                                <button className={productstyle["cart-btn"]} onClick={() => handleAddToCart(product)}>Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+            {/* {!isLoadingMsg && item.map((data) => (
                 <div key={data.id}>
                     <p>{data.title}</p>
                     <pre>
@@ -21,7 +69,9 @@ export const Products = ({pagetitle}) => {
                     </pre>
                     <img src={data.images} style={{"width":"50px", "height":"auto"}} />
                 </div>
-            ))}
+            ))} */}
+
+            {errorMsg && <p>{error}</p>}
         </>
     )
 }
