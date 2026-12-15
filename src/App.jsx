@@ -30,6 +30,7 @@ import { CreateUsers } from './pages/axiospages/CreateUser';
 import { UpdateUsers } from './pages/axiospages/UpdateUser';
 import { ModuleCSS } from './pages/information/ModuleCSS';
 import { Destructure } from './pages/information/Destructure';
+import { StarRating } from './pages/information/StarRating';
 import { UserList } from './reduxtoolkit/basicExample/UserList';
 import { ManageUsersAllTypesStates } from './reduxtoolkit/manageUsers/ManageUsersAllTypesStatesUI';
 import { Products } from './reduxtoolkit/productsExample/Products';
@@ -98,7 +99,8 @@ function App() {
         {path: "information", element: <Information pagetitle={"Information"} />},
         {path: "information/spreadoperator", element: <SpreadOperator pagetitle={"Spread Operator"} />},
         {path: "information/modulecss", element: <ModuleCSS pagetitle={"Module CSS"} />},
-        {path: "information/destructure", element: <Destructure pagetitle={"Destructure"} />},        
+        {path: "information/destructure", element: <Destructure pagetitle={"Destructure"} />},
+        {path: "information/starrating", element: <StarRating pagetitle={"Logic of Star Rating"} />},
         {path: "rnd", element: <RnD pagetitle={"R & D"} />},
       ]
     }

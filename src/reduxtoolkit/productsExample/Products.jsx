@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux"
 import { fetchProducts } from "./productSlice";
+import { addProductItem } from "./productCartSlice";
 import productstyle from "../../productGrid.module.css";
 
 export const Products = ({pagetitle}) => {
@@ -9,14 +10,15 @@ export const Products = ({pagetitle}) => {
         dispatch(fetchProducts())
     }, []);
     
-    const productSelector = useSelector((state) => state.products.item);
-    const isLoadingMsg = useSelector((state) => state.products.isLoading);
-    const errorMsg = useSelector((state) => state.products.error);
+    //const productSelector = useSelector((state) => state.products.item);
+    //const isLoadingMsg = useSelector((state) => state.products.isLoading);
+    //const errorMsg = useSelector((state) => state.products.error);
 
     // Alternative: एकाच useSelector मध्ये सर्व State घेऊ शकता.
-    const { item, isLoading, error } = useSelector((state) => state.products);
-
-    console.log(item, isLoading, error);
+    const { item, isLoadingMsg, errorMsg } = useSelector((state) => state.products);
+    console.log(item, isLoadingMsg, errorMsg);
+        
+    const cartItemSelector = useSelector((state) => state.productItem.items);
     return(
         <>
             <h1 className="page-title">{pagetitle}</h1>
@@ -41,7 +43,8 @@ export const Products = ({pagetitle}) => {
                                 <span>★</span>
                                 <span>☆</span>
                                 <small>({product.rating})</small> */}
-                                {Array.from({ length: 5 }, (_, index) => (
+                                {/* currentval is not used */}
+                                {Array.from({ length: 5 }, (currentval, index) => (
                                     <span key={index}>
                                         {index < Math.floor(product.rating) ? "★" : "☆"}
                                     </span>
@@ -55,7 +58,16 @@ export const Products = ({pagetitle}) => {
                             <div className={productstyle["product-buttons"]}>
                                 <button className={productstyle["details-btn"]} onClick={() => handleDetails(product)}>Details</button>
 
-                                <button className={productstyle["cart-btn"]} onClick={() => handleAddToCart(product)}>Add to Cart</button>
+                                {
+                                    //अधिक सोपी पद्धत: find() ऐवजी some() वापरू शकता. कारण तुम्हाला फक्त Product Cart मध्ये आहे की नाही हे तपासायचे आहे.
+                                    //cartItemSelector.some((cartItem) => cartItem.id === product.id);
+                                    cartItemSelector.find((cartItem) => cartItem.id === product.id) ? (
+                                        <button type="button" className={productstyle["cart-btn"]} disabled>Added in Cart</button>
+                                    ) : (
+                                        <button type="button" className={productstyle["cart-btn"]} onClick={() => dispatch(addProductItem(product))}>Add to Cart</button>
+                                    )
+                                }
+                                
                             </div>
                         </div>
                     </div>

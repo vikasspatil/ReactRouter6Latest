@@ -13,7 +13,8 @@ export const Header = () => {
     // );
     // Store मधून UserList cha Data घेण्यासाठी
     const selector = useSelector((state) => state.cart.value);
-    console.log(selector);
+    const selectorProductItem = useSelector((state) => state.productItem.items.length);
+    console.log(selector + " : " + selectorProductItem);
     useEffect(() => {
         const closeProfile = (event) => {
             if (profileRef.current && !profileRef.current.contains(event.target)) {
@@ -66,9 +67,14 @@ export const Header = () => {
                             {cartCount > 9 ? "9+" : cartCount}
                         </span>
                     )} */}
-                    {selector > 0 && (
+                    {/* {selector > 0 && (
                         <span className="cart-badge" aria-hidden="true">
                             {selector > 9 ? "9+" : selector}
+                        </span>
+                    )} */}
+                    {selectorProductItem > 0 && (
+                        <span className="cart-badge" aria-hidden="true">
+                            {selectorProductItem > 9 ? "9+" : selectorProductItem}
                         </span>
                     )}
                 </button>
