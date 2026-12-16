@@ -1,5 +1,9 @@
-import './App.css'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import './App.css';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { useEffect } from "react";
+/*import Prism from "prismjs";
+import "prismjs/themes/prism-tomorrow.css";
+import "prismjs/components/prism-javascript";*/
 //Its default export component without using {}.
 import Home from './pages/Home';
 import ErrorPage from './pages/ErrorPage';
@@ -23,18 +27,18 @@ import { FileUpload } from './pages/forms/FileUpload';
 import { FormValidation } from './pages/forms/FormValidation';
 import { FormSubmit } from './pages/forms/FormSubmit';
 import { Information } from './pages/Information';
-import { SpreadOperator } from './pages/information/SpreadOperator';
+import { SpreadOperator } from './pages/help/SpreadOperator';
 import { Axios } from './pages/axiospages/Axios';
 import { GetUsers } from './pages/axiospages/GetUsers';
 import { CreateUsers } from './pages/axiospages/CreateUser';
 import { UpdateUsers } from './pages/axiospages/UpdateUser';
-import { ModuleCSS } from './pages/information/ModuleCSS';
-import { Destructure } from './pages/information/Destructure';
-import { StarRating } from './pages/information/StarRating';
+import { ModuleCSS } from './pages/help/ModuleCSS';
+import { Destructure } from './pages/help/Destructure';
+import { StarRating } from './pages/help/StarRating';
 import { UserList } from './reduxtoolkit/basicExample/UserList';
 import { ManageUsersAllTypesStates } from './reduxtoolkit/manageUsers/ManageUsersAllTypesStatesUI';
 import { Products } from './reduxtoolkit/productsExample/Products';
-
+import { JsonStringifyParse } from './pages/help/JsonStringifyParse';
 
 function App() {
   /*const router = createBrowserRouter([
@@ -96,11 +100,12 @@ function App() {
         {path: "formelements/fileupload", element: <FileUpload pagetitle={"File Upload"} />},
         {path: "formelements/fromvalidation", element: <FormValidation pagetitle={"Form Validation"} />},
         {path: "formelements/formsubmit", element: <FormSubmit pagetitle={"Form Submit"} />},
-        {path: "information", element: <Information pagetitle={"Information"} />},
-        {path: "information/spreadoperator", element: <SpreadOperator pagetitle={"Spread Operator"} />},
-        {path: "information/modulecss", element: <ModuleCSS pagetitle={"Module CSS"} />},
-        {path: "information/destructure", element: <Destructure pagetitle={"Destructure"} />},
-        {path: "information/starrating", element: <StarRating pagetitle={"Logic of Star Rating"} />},
+        {path: "help", element: <Information pagetitle={"Help"} />},
+        {path: "help/spreadoperator", element: <SpreadOperator pagetitle={"Spread Operator"} />},
+        {path: "help/modulecss", element: <ModuleCSS pagetitle={"Module CSS"} />},
+        {path: "help/destructure", element: <Destructure pagetitle={"Destructure"} />},
+        {path: "help/starrating", element: <StarRating pagetitle={"Logic of Star Rating"} />},
+        {path: "help/jsonstringifyparse", element: <JsonStringifyParse pagetitle={"Json Stringify and Parse"} />},
         {path: "rnd", element: <RnD pagetitle={"R & D"} />},
       ]
     }
@@ -113,6 +118,9 @@ function App() {
       </Route>
     )
   );*/
+  /*useEffect(()=>{
+    Prism.highlightAll();
+  },[])*/
   return (
     // <FnContextProvider>
     //   <RouterProvider router={router} />

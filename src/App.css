@@ -248,7 +248,7 @@
   min-height: calc(100vh - 48px);
   flex: 1;
   margin: 24px;
-  padding: clamp(32px, 5vw, 20px);
+  padding: clamp(22px, 5vw, 20px);
   border: 1px solid #e3eae4;
   border-radius: 10px;
   background: linear-gradient(145deg, #fff 0%, #fbfdfb 100%);
@@ -257,11 +257,11 @@
 
 .page-title {
   margin: 0;
-  color: #172b2a;
-  font-size: clamp(32px, 5vw, 48px);
+  color: #1d594e;
+  font-size: clamp(32px, 5vw, 28px);
   font-weight: 600;
   letter-spacing: -0.05em;
-  text-align: center;
+  text-align: left;
 }
 
 @media (max-width: 640px) {
@@ -551,3 +551,104 @@ input[type=radio]{
   width: 20px;
   height: 20px;
 }
+/* PRE Tag */
+pre {
+    background: #f3f3f3;
+    color: #333333;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #dbdbdb;
+    font-family: "Consolas", "Monaco", monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    font-weight: 400;
+    white-space: pre;
+    overflow-x: auto;
+    tab-size: 4;
+    margin: 15px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* Scrollbar */
+pre::-webkit-scrollbar {height: 7px;}
+pre::-webkit-scrollbar-track {background: #1e293b; border-radius: 10px;}
+pre::-webkit-scrollbar-thumb {background: #64748b; border-radius: 10px;}
+pre::-webkit-scrollbar-thumb:hover {background: #94a3b8;}
+/* Selection */
+pre::selection {background: #475569; color: #ffffff;}
+/* End PRE Tag */
+/* Table */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.custom-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #334155;
+}
+
+/* Table Header */
+.custom-table thead {
+    background: #1d594e;
+    color: #ffffff;
+}
+
+.custom-table th {
+    padding: 15px 18px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+/* Table Body */
+.custom-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #eaeef2;
+    line-height: 1.6;
+    vertical-align: middle;
+}
+
+/* Alternate Row */
+.custom-table tbody tr:nth-child(even) {background: #f8fafc;}
+
+/* Hover Effect */
+.custom-table tbody tr:hover {
+    background: #e1eee6;
+    transition: background 0.2s ease;
+}
+
+/* Last Row */
+.custom-table tbody tr:last-child td {border-bottom: none;}
+
+/* First Column */
+.custom-table tbody td:first-child {color: #70004a; font-weight: 600; width: 80px;}
+
+/* Code Text */
+.custom-table td code {
+    background: #f1f5f9;
+    color: #70004a;
+    padding: 4px 7px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: Consolas, monospace;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .table-wrapper {border-radius: 7px;}
+    .custom-table {font-size: 13px;}
+    .custom-table th,
+    .custom-table td {padding: 11px 13px;}
+}
+/* END Table */

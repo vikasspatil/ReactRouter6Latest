@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux"
 import { fetchProducts } from "./productSlice";
-import { addProductItem } from "./productCartSlice";
+import { addProductItem, removeProductItem } from "./productCartSlice";
 import productstyle from "../../productGrid.module.css";
 
 export const Products = ({pagetitle}) => {
@@ -62,7 +62,7 @@ export const Products = ({pagetitle}) => {
                                     //अधिक सोपी पद्धत: find() ऐवजी some() वापरू शकता. कारण तुम्हाला फक्त Product Cart मध्ये आहे की नाही हे तपासायचे आहे.
                                     //cartItemSelector.some((cartItem) => cartItem.id === product.id);
                                     cartItemSelector.find((cartItem) => cartItem.id === product.id) ? (
-                                        <button type="button" className={productstyle["cart-btn"]} disabled>Added in Cart</button>
+                                        <button type="button" className={productstyle["remove-btn"]} onClick={() => dispatch(removeProductItem(product))}>Remove from Cart</button>
                                     ) : (
                                         <button type="button" className={productstyle["cart-btn"]} onClick={() => dispatch(addProductItem(product))}>Add to Cart</button>
                                     )

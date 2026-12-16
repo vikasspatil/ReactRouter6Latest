@@ -95,6 +95,11 @@
   color: #232323;
 }
 
+.remove-btn {
+  background: #e63946;
+  color: #ffffff;
+}
+
 .cart-btn {
   background: #cfdfd5;
   color: #232323;

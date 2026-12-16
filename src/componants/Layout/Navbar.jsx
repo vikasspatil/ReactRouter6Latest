@@ -80,18 +80,19 @@ export const Navbar =()=>{
                     <NavLink to="/formelements/formsubmit" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Form Submit</NavLink>
                 </div>}
             </div>
-            <div className={`nav-dropdown ${openMenu === "information" ? "open" : ""}`}>
+            <div className={`nav-dropdown ${openMenu === "help" ? "open" : ""}`}>
                 <div className="nav-item-row">
-                    <NavLink to="/information" onClick={() => setOpenMenu("information")} className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Information</NavLink>
-                    <button type="button" className="nav-expand-button" aria-label="Toggle Information submenu" aria-expanded={openMenu === "information"} onClick={() => toggleMenu("information")}>
+                    <NavLink to="/help" onClick={() => setOpenMenu("help")} className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>Help</NavLink>
+                    <button type="button" className="nav-expand-button" aria-label="Toggle help submenu" aria-expanded={openMenu === "help"} onClick={() => toggleMenu("help")}>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                     </button>
                 </div>
-                {openMenu === "information" && <div className="dropdown-menu">
-                    <NavLink to="/information/spreadoperator" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Spread Operator</NavLink>
-                    <NavLink to="/information/modulecss" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Module CSS</NavLink>
-                    <NavLink to="/information/destructure" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Destructure</NavLink>
-                    <NavLink to="/information/starrating" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Star Rating</NavLink>
+                {openMenu === "help" && <div className="dropdown-menu">
+                    <NavLink to="/help/spreadoperator" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Spread Operator</NavLink>
+                    <NavLink to="/help/modulecss" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Module CSS</NavLink>
+                    <NavLink to="/help/destructure" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Destructure</NavLink>
+                    <NavLink to="/help/starrating" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Star Rating</NavLink>
+                    <NavLink to="/help/jsonstringifyparse" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>JSON Stringify and Parse</NavLink>
                 </div>}
             </div>            
             <NavLink to="/rnd" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>R & D</NavLink>            
