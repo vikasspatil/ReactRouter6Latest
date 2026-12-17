@@ -7,11 +7,16 @@ export const StarRating = ({pagetitle}) => {
                 <div className="row">
                     <div className="col-6">
                         <p>1. हा React JS मधील code product.rating नुसार dynamically 5 Star Rating दाखवण्यासाठी वापरला आहे.</p>
-                        <pre>{`{Array.from({ length: 5 }, (currentval, index) => (
-    <span key={index}>
-        {index < Math.floor(product.rating) ? "★" : "☆"}
-    </span>
-))}`}</pre>
+                        <pre>{`// Alternative: एकाच useSelector मध्ये सर्व State घेऊ शकता.
+const { item, isLoadingMsg, errorMsg } = 
+useSelector((state) => state.products);
+{item.map((product) => (
+    {Array.from({ length: 5 }, (currentval, index) => (
+        <span key={index}>
+            {index < Math.floor(product.rating) ? "★" : "☆"}
+        </span>
+    ))}
+}`}</pre>
                         <p>2. Array.from()<br />JavaScript मध्ये नवीन Array तयार करण्यासाठी वापरतात.</p>
                         <pre>{`Array.from({ length: 5 })`}</pre>
                         

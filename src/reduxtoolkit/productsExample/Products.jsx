@@ -12,11 +12,10 @@ export const Products = ({pagetitle}) => {
     
     //const productSelector = useSelector((state) => state.products.item);
     //const isLoadingMsg = useSelector((state) => state.products.isLoading);
-    //const errorMsg = useSelector((state) => state.products.error);
+    //const errorMsg = useSelector((state) => state.products.error);    
 
     // Alternative: एकाच useSelector मध्ये सर्व State घेऊ शकता.
     const { item, isLoadingMsg, errorMsg } = useSelector((state) => state.products);
-    console.log(item, isLoadingMsg, errorMsg);
         
     const cartItemSelector = useSelector((state) => state.productItem.items);
     return(

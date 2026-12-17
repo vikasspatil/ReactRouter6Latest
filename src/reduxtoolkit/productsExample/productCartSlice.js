@@ -11,16 +11,23 @@ export const addToCartItem = createSlice({
     name: "cartItem",
     initialState,
     reducers: {
-        addProductItem: (state, action) => {
-            state.items.push(action.payload);
-            console.log(action.payload);
+        addProductItem: (state, action) => {            
+            // Before Quantity Add
+            //state.items.push(action.payload);
+
+            //01 तुम्हाला Cart मध्ये Product Add करताना API मधील Product Object मध्ये quantity हा नवीन property add करायचा आहे. त्यासाठी push() करण्यापूर्वी Product सोबत quantity: 1 add करा.
+            //02 ...action.payload – API मधील सर्व Product Details घेईल.
+            //03 quantity: 1 – नवीन Quantity Property Add करेल.
+            //After Quantity Add
+            state.items.push({...action.payload, quantity: 1});
+            //console.log(action.payload);
             localStorage.setItem("cart", JSON.stringify(state.items));
         },
         removeProductItem: (state, action) => {
             const cartData = state.items.filter(item => item.id != action.payload.id);            
             state.items = cartData;
             localStorage.setItem("cart", JSON.stringify(cartData));
-        }
+        },
         /* 
         यामध्ये:
         - state.items – Cart मधील सर्व Products.
@@ -43,8 +50,20 @@ export const addToCartItem = createSlice({
         "cartData" नवीन Array Redux State मधील items मध्ये Update करते.
         localStorage.setItem("cart", JSON.stringify(cartData));
         */
+        addProductQty: (state, action) => {
+            const item = state.items.find((item) => item.id === action.payload.id);
+            if (item) {
+                item.quantity += 1;
+            }
+        },
+        removeProductQty: (state, action) => {
+            const item = state.items.find((item) => item.id === action.payload.id);
+            if (item && item.quantity > 1) {
+                item.quantity -= 1;
+            }
+        }
     }
 });
 
-export const { addProductItem, removeProductItem } = addToCartItem.actions;
+export const { addProductItem, removeProductItem, addProductQty, removeProductQty } = addToCartItem.actions;
 export default addToCartItem.reducer;

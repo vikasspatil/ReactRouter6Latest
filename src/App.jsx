@@ -39,6 +39,9 @@ import { UserList } from './reduxtoolkit/basicExample/UserList';
 import { ManageUsersAllTypesStates } from './reduxtoolkit/manageUsers/ManageUsersAllTypesStatesUI';
 import { Products } from './reduxtoolkit/productsExample/Products';
 import { JsonStringifyParse } from './pages/help/JsonStringifyParse';
+import { Cart } from './reduxtoolkit/productsExample/Cart';
+import { ReduceMethodTotalItemSubTotalLogic } from './pages/help/ReduceMethodTotalItemSubTotalLogic';
+import { FindFindIndexFilterSumReduceInclude } from './pages/help/FindFindIndexFilterSumReduceInclude';
 
 function App() {
   /*const router = createBrowserRouter([
@@ -91,6 +94,7 @@ function App() {
         {path: "reduxtoolkit", element: <UserList pagetitle={"Redux Toolkit"} />},
         {path: "reduxtoolkit/products", element: <Products pagetitle={"Products"} />},
         {path: "reduxtoolkit/manageusers", element: <ManageUsersAllTypesStates pagetitle={"Manage Users All Types or States"} />},
+        {path: "reduxtoolkit/cart", element: <Cart pagetitle={"Cart Items"} />},
         {path: "formelements", element: <FormElements pagetitle={"Form Element"} />},
         {path: "formelements/textinput", element: <TextInput pagetitle={"Text Input"} />},
         {path: "formelements/radio", element: <Radio pagetitle={"Radio"} />},
@@ -106,6 +110,8 @@ function App() {
         {path: "help/destructure", element: <Destructure pagetitle={"Destructure"} />},
         {path: "help/starrating", element: <StarRating pagetitle={"Logic of Star Rating"} />},
         {path: "help/jsonstringifyparse", element: <JsonStringifyParse pagetitle={"Json Stringify and Parse"} />},
+        {path: "help/findFindIndexFilterSumReduceInclude", element: <FindFindIndexFilterSumReduceInclude pagetitle={"Find FindIndex Filter Sum Reduce Include"} />},
+        {path: "help/javaScriptReduceMethod", element: <ReduceMethodTotalItemSubTotalLogic pagetitle={"JavaScript Reduce Method"} />},
         {path: "rnd", element: <RnD pagetitle={"R & D"} />},
       ]
     }

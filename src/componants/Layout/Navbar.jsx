@@ -58,7 +58,8 @@ export const Navbar =()=>{
                 </div>
                 {openMenu === "reduxtoolkit" && <div className="dropdown-menu">
                     <NavLink to="/reduxtoolkit/products" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Products</NavLink>
-                    <NavLink to="/reduxtoolkit/manageusers" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Manage Users</NavLink>                    
+                    <NavLink to="/reduxtoolkit/manageusers" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Manage Users</NavLink>
+                    <NavLink to="/reduxtoolkit/cart" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Cart Items</NavLink>
                 </div>}
             </div>
             
@@ -93,6 +94,9 @@ export const Navbar =()=>{
                     <NavLink to="/help/destructure" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Destructure</NavLink>
                     <NavLink to="/help/starrating" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Star Rating</NavLink>
                     <NavLink to="/help/jsonstringifyparse" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>JSON Stringify and Parse</NavLink>
+                    <NavLink to="/help/findFindIndexFilterSumReduceInclude" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Find FindIndex Filter Sum Reduce Include</NavLink>
+                    <NavLink to="/help/javaScriptReduceMethod" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Reduce Method TotalItem SubTotal Logic</NavLink>
+                    
                 </div>}
             </div>            
             <NavLink to="/rnd" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>R & D</NavLink>            

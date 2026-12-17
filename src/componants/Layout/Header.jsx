@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useContext } from "react";
 import { useSelector } from "react-redux";
 import { UserContext } from "../../hooks/context/UserContext";
 import { ThemeContext } from "../../hooks/context/ThemeContext";
+import { Link } from "react-router-dom";
 
 export const Header = () => {
     const {user} = useContext(UserContext);
@@ -52,9 +53,7 @@ export const Header = () => {
                 </span>
             </div>
             <div className="header-actions">
-                <button
-                    className="header-icon-button cart-button"
-                    type="button"
+                <Link to={"/reduxtoolkit/cart"} className="header-icon-button cart-button link"
                     // aria-label={`Shopping cart with ${cartCount} items`}
                 >
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -77,7 +76,7 @@ export const Header = () => {
                             {selectorProductItem > 9 ? "9+" : selectorProductItem}
                         </span>
                     )}
-                </button>
+                </Link>
                 <div className="profile-menu" ref={profileRef}>
                     <button
                         className="header-icon-button profile-button"

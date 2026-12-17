@@ -70,6 +70,14 @@
   background: #fff;
   color: #1d594e;
 }
+.header-icon-button.link {
+    display: inline-flex;    
+    align-items: center;
+    justify-content: center;    
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
 
 .header-icon-button:hover {
   border-color: #b6c8bd;
