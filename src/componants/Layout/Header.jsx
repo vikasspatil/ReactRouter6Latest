@@ -43,6 +43,19 @@ export const Header = () => {
         .map((namePart) => namePart[0])
         .join("");
 
+    const fnSetTheme = () => {
+        const newTheme = theme === "light" ? "dark" : "light";
+        setTheme(newTheme);
+        localStorage.setItem("thememode", newTheme);
+    }
+
+    useEffect(() => {
+        const savedTheme = localStorage.getItem("thememode");
+        if(savedTheme) {
+            setTheme(savedTheme);
+        }
+    }, []);
+
     return (
         <header className="site-header">
             <div className="sidebar-brand">
@@ -98,7 +111,7 @@ export const Header = () => {
                                 type="button"
                                 role="menuitem"
                                 className="profile-menu-item"
-                                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                                onClick={() => fnSetTheme()}
                             >
                                 Switch to {theme === "light" ? "dark" : "light"} theme
                             </button>

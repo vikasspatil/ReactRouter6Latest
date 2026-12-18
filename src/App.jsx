@@ -41,7 +41,7 @@ import { Products } from './reduxtoolkit/productsExample/Products';
 import { JsonStringifyParse } from './pages/help/JsonStringifyParse';
 import { Cart } from './reduxtoolkit/productsExample/Cart';
 import { ReduceMethodTotalItemSubTotalLogic } from './pages/help/ReduceMethodTotalItemSubTotalLogic';
-import { FindFindIndexFilterSumReduceInclude } from './pages/help/FindFindIndexFilterSumReduceInclude';
+import { FindFindIndexIndexOfFilterSomeReduceInclude } from './pages/help/FindFindIndexIndexOfFilterSomeReduceInclude';
 
 function App() {
   /*const router = createBrowserRouter([
@@ -110,7 +110,7 @@ function App() {
         {path: "help/destructure", element: <Destructure pagetitle={"Destructure"} />},
         {path: "help/starrating", element: <StarRating pagetitle={"Logic of Star Rating"} />},
         {path: "help/jsonstringifyparse", element: <JsonStringifyParse pagetitle={"Json Stringify and Parse"} />},
-        {path: "help/findFindIndexFilterSumReduceInclude", element: <FindFindIndexFilterSumReduceInclude pagetitle={"Find FindIndex Filter Sum Reduce Include"} />},
+        {path: "help/findFindIndexIndexOfFilterSomeReduceInclude", element: <FindFindIndexIndexOfFilterSomeReduceInclude pagetitle={"Find FindIndex IndexOf Filter Some Reduce Include"} />},
         {path: "help/javaScriptReduceMethod", element: <ReduceMethodTotalItemSubTotalLogic pagetitle={"JavaScript Reduce Method"} />},
         {path: "rnd", element: <RnD pagetitle={"R & D"} />},
       ]

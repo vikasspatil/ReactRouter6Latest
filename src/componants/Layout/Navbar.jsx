@@ -94,7 +94,7 @@ export const Navbar =()=>{
                     <NavLink to="/help/destructure" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Destructure</NavLink>
                     <NavLink to="/help/starrating" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Star Rating</NavLink>
                     <NavLink to="/help/jsonstringifyparse" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>JSON Stringify and Parse</NavLink>
-                    <NavLink to="/help/findFindIndexFilterSumReduceInclude" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Find FindIndex Filter Sum Reduce Include</NavLink>
+                    <NavLink to="/help/findFindIndexIndexOfFilterSomeReduceInclude" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Find FindIndex IndexOf Filter Some Reduce Include</NavLink>
                     <NavLink to="/help/javaScriptReduceMethod" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Reduce Method TotalItem SubTotal Logic</NavLink>
                     
                 </div>}
