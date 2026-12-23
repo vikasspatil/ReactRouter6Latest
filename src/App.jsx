@@ -42,6 +42,7 @@ import { JsonStringifyParse } from './pages/help/JsonStringifyParse';
 import { Cart } from './reduxtoolkit/productsExample/Cart';
 import { ReduceMethodTotalItemSubTotalLogic } from './pages/help/ReduceMethodTotalItemSubTotalLogic';
 import { FindFindIndexIndexOfFilterSomeReduceInclude } from './pages/help/FindFindIndexIndexOfFilterSomeReduceInclude';
+import { AppLayoutOutlet } from './pages/help/ApplayoutOutlet';
 
 function App() {
   /*const router = createBrowserRouter([
@@ -112,6 +113,7 @@ function App() {
         {path: "help/jsonstringifyparse", element: <JsonStringifyParse pagetitle={"Json Stringify and Parse"} />},
         {path: "help/findFindIndexIndexOfFilterSomeReduceInclude", element: <FindFindIndexIndexOfFilterSomeReduceInclude pagetitle={"Find FindIndex IndexOf Filter Some Reduce Include"} />},
         {path: "help/javaScriptReduceMethod", element: <ReduceMethodTotalItemSubTotalLogic pagetitle={"JavaScript Reduce Method"} />},
+        {path: "help/applayoutOutlet", element: <AppLayoutOutlet pagetitle={"Applayout Outlet"} />},
         {path: "rnd", element: <RnD pagetitle={"R & D"} />},
       ]
     }

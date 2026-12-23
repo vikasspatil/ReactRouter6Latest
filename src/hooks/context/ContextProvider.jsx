@@ -32,12 +32,10 @@ export const ContextProvider = ({pagetitle}) => {
             console.log("API Error: ", error)
         })
     }, []);*/
-    //05 recommended method
+    //04 recommended method    
     const getUsers = async () => {
         try{
-            const response = await axios.get(
-                "https://jsonplaceholder.typicode.com/users"
-            )
+            const response = await axios.get("https://jsonplaceholder.typicode.com/users");
             setUsersFromApi(response.data);
         } catch (error) {
             console.log(error);
