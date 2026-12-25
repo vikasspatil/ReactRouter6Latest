@@ -25,7 +25,9 @@ export const addToCartItem = createSlice({
         },
         removeProductItem: (state, action) => {
             const cartData = state.items.filter(item => item.id != action.payload.id);            
+            //ही Line Redux Store मधील state.items Update करते.
             state.items = cartData;
+            //ही Line Updated Cart Browser च्या LocalStorage मध्ये Save करते.
             localStorage.setItem("cart", JSON.stringify(cartData));
         },
         /* 
