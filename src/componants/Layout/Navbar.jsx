@@ -97,6 +97,7 @@ export const Navbar =()=>{
                     <NavLink to="/help/findFindIndexIndexOfFilterSomeReduceInclude" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Find FindIndex IndexOf Filter Some Reduce Include</NavLink>
                     <NavLink to="/help/javaScriptReduceMethod" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Reduce Method TotalItem SubTotal Logic</NavLink>
                     <NavLink to="/help/applayoutOutlet" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Applayout Outlet</NavLink>
+                    <NavLink to="/help/reduxtoolkit" className={({isActive}) => isActive ? "dropdown-link active" : "dropdown-link"}>Redux Toolkit</NavLink>
                 </div>}
             </div>            
             <NavLink to="/rnd" className={({isActive}) => isActive ? "nav-link active" : "nav-link"}>R & D</NavLink>            

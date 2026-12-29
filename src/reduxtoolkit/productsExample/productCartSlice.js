@@ -14,13 +14,15 @@ export const addToCartItem = createSlice({
         addProductItem: (state, action) => {            
             // Before Quantity Add
             //state.items.push(action.payload);
-
-            //01 तुम्हाला Cart मध्ये Product Add करताना API मधील Product Object मध्ये quantity हा नवीन property add करायचा आहे. त्यासाठी push() करण्यापूर्वी Product सोबत quantity: 1 add करा.
-            //02 ...action.payload – API मधील सर्व Product Details घेईल.
-            //03 quantity: 1 – नवीन Quantity Property Add करेल.
-            //After Quantity Add
-            state.items.push({...action.payload, quantity: 1});
-            //console.log(action.payload);
+            
+            // 01 API मधून आलेल्या Same Product Object मध्ये quantity ही नवीन Property Add करायची आहे.
+            // 02 ...action.payload – API मधील सर्व Properties आणि Values नवीन Object मध्ये Copy करेल.
+            // 03 quantity: 1 – नवीन Quantity Property Add करेल.
+            // Before
+            // {id: 2, title: "Mobile", price: 15000}
+            // After
+            // {id: 2, title: "Mobile", price: 15000, quantity: 1}
+            state.items.push({...action.payload, quantity: 1});            
             localStorage.setItem("cart", JSON.stringify(state.items));
         },
         removeProductItem: (state, action) => {

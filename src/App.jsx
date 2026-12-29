@@ -43,6 +43,7 @@ import { Cart } from './reduxtoolkit/productsExample/Cart';
 import { ReduceMethodTotalItemSubTotalLogic } from './pages/help/ReduceMethodTotalItemSubTotalLogic';
 import { FindFindIndexIndexOfFilterSomeReduceInclude } from './pages/help/FindFindIndexIndexOfFilterSomeReduceInclude';
 import { AppLayoutOutlet } from './pages/help/ApplayoutOutlet';
+import { Reduxtoolkit } from './pages/help/Reduxtoolkit';
 
 function App() {
   /*const router = createBrowserRouter([
@@ -114,6 +115,7 @@ function App() {
         {path: "help/findFindIndexIndexOfFilterSomeReduceInclude", element: <FindFindIndexIndexOfFilterSomeReduceInclude pagetitle={"Find FindIndex IndexOf Filter Some Reduce Include"} />},
         {path: "help/javaScriptReduceMethod", element: <ReduceMethodTotalItemSubTotalLogic pagetitle={"JavaScript Reduce Method"} />},
         {path: "help/applayoutOutlet", element: <AppLayoutOutlet pagetitle={"Applayout Outlet"} />},
+        {path: "help/reduxtoolkit", element: <Reduxtoolkit pagetitle={"Redux Toolkit"} /> },
         {path: "rnd", element: <RnD pagetitle={"R & D"} />},
       ]
     }
