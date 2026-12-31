@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux"
 import { fetchProducts } from "./productSlice";
 import { addProductItem, removeProductItem } from "./productCartSlice";
-import productstyle from "../../productGrid.module.css";
+import productstyle from "./productGrid.module.css";
 
 export const Products = ({pagetitle}) => {
     const dispatch = useDispatch();

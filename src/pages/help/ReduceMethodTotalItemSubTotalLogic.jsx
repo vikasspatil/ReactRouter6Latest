@@ -5,7 +5,7 @@ export const ReduceMethodTotalItemSubTotalLogic = ({pagetitle}) => {
             <hr />
             <div className="container">
                 <div className="row">
-                    <div class="col-12">
+                    <div className="col-12">
 
                         <h3>1. प्रत्येक भागाचा अर्थ</h3>
 

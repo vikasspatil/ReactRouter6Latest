@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { removeProductItem, addProductQty, removeProductQty } from "./productCartSlice";
-import cartstyle from "../../productCart.module.css";
+import cartstyle from "./productCart.module.css";
 
 export const Cart = ({pagetitle}) => {
     const[loading, setLoading] = useState(true);
